@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+<title id="title">fastdlp : GTK4 interface reference</title>
+<desc id="desc">Static native Linux app mockup at 1000 by 760 logical pixels. Near-black flat interface, warm orange progress and action accents, multiline URL editor, output settings, expanded advanced settings, five sample queue rows, and pinned footer. All data are illustrative.</desc>
+<style>text { font-family: Inter, 'Noto Sans', 'DejaVu Sans', sans-serif; font-variant-numeric: tabular-nums; } .mono { font-family: 'DejaVu Sans Mono', monospace; }</style>
+<defs><clipPath id="window-clip"><rect width="1000" height="760" rx="12"/></clipPath></defs>
+<g clip-path="url(#window-clip)">
+<rect x="0" y="0" width="1000" height="760" rx="0" fill="#101010"/>
+<g id="headerbar">
+<rect x="0" y="0" width="1000" height="48" rx="0" fill="#151515"/>
+<path d="M0 47.5H1000" stroke="#303030" stroke-width="1" fill="none"/>
+<g transform="translate(24 14) scale(0.8333333333333334)" fill="none" stroke="#FF914D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></g>
+<text x="54" y="30" fill="#F0EEEB" font-size="17" font-weight="650" text-anchor="start" >fastdlp</text>
+<g transform="translate(884 15) scale(0.75)" fill="none" stroke="#B2AEA9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></g>
+<g transform="translate(921 15) scale(0.75)" fill="none" stroke="#B2AEA9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></g>
+<g transform="translate(958 15) scale(0.75)" fill="none" stroke="#B2AEA9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></g>
+</g>
+<g id="bulk-input">
+<text x="24" y="81" fill="#F0EEEB" font-size="18" font-weight="600" text-anchor="start" >Add links</text>
+<text x="976" y="80" fill="#93908C" font-size="12" font-weight="400" text-anchor="end" >Ctrl+Enter to add</text>
+<rect x="24" y="96" width="952" height="82" rx="6" fill="#0C0C0C" stroke="#303030" stroke-width="1"/>
+<text x="37" y="117" fill="#F0EEEB" font-size="13" font-weight="400" text-anchor="start" class="mono">https://example.org/media/field-recording.mp4</text>
+<text x="37" y="139" fill="#F0EEEB" font-size="13" font-weight="400" text-anchor="start" class="mono">https://example.org/media/studio-session.webm</text>
+<text x="37" y="160" fill="#93908C" font-size="13" font-weight="400" text-anchor="start" >Paste one URL per line…</text>
+<rect x="965" y="104" width="3" height="30" rx="1.5" fill="#3A3A3A"/>
+<text x="24" y="204" fill="#B2AEA9" font-size="13" font-weight="400" text-anchor="start" >2 valid links</text>
+<text x="112" y="204" fill="#77736E" font-size="13" font-weight="400" text-anchor="start" >·</text>
+<text x="125" y="204" fill="#93908C" font-size="13" font-weight="400" text-anchor="start" >Ready to add</text>
+<rect x="832" y="184" width="144" height="32" rx="6" fill="#191919" stroke="#3A3A3A" stroke-width="1"/>
+<g transform="translate(844 192.0) scale(0.6666666666666666)" fill="none" stroke="#F0EEEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="866" y="205.0" fill="#F0EEEB" font-size="13" font-weight="550" text-anchor="start" >Add to queue</text>
+</g>
+<path d="M24 228.5H976" stroke="#303030" stroke-width="1" fill="none"/>
+<g id="output-settings">
+<text x="24" y="247" fill="#B2AEA9" font-size="12" font-weight="500" text-anchor="start" >Format</text>
+<text x="298" y="247" fill="#B2AEA9" font-size="12" font-weight="500" text-anchor="start" >Save to</text>
+<rect x="24" y="256" width="258" height="36" rx="6" fill="#191919" stroke="#383838" stroke-width="1"/>
+<text x="36" y="279.0" fill="#F0EEEB" font-size="14" font-weight="400" text-anchor="start" >MP4 · H.264 / AAC</text>
+<g transform="translate(255 266.0) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+<rect x="298" y="256" width="534" height="36" rx="6" fill="#191919" stroke="#383838" stroke-width="1"/>
+<g transform="translate(310 265) scale(0.7083333333333334)" fill="none" stroke="#B2AEA9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></g>
+<text x="337" y="279" fill="#F0EEEB" font-size="14" font-weight="400" text-anchor="start" >~/Downloads/fastdlp</text>
+<path d="M789 256L789 292" stroke="#383838" stroke-width="1" fill="none"/>
+<g transform="translate(802 265) scale(0.7083333333333334)" fill="none" stroke="#B2AEA9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></g>
+<rect x="848" y="256" width="128" height="36" rx="6" fill="#191919" stroke="#3A3A3A" stroke-width="1"/>
+<g transform="translate(860 266.0) scale(0.6666666666666666)" fill="none" stroke="#F0EEEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#191919"/><circle cx="15" cy="17" r="2" fill="#191919"/></g>
+<text x="882" y="279.0" fill="#F0EEEB" font-size="13" font-weight="550" text-anchor="start" >Advanced</text>
+<g transform="translate(952 267) scale(0.5833333333333334)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+<text x="24" y="311" fill="#B2AEA9" font-size="12" font-weight="500" text-anchor="start" >Container</text>
+<text x="225" y="311" fill="#B2AEA9" font-size="12" font-weight="500" text-anchor="start" >Video encoder</text>
+<text x="460" y="311" fill="#B2AEA9" font-size="12" font-weight="500" text-anchor="start" >Audio encoder</text>
+<text x="657" y="311" fill="#B2AEA9" font-size="12" font-weight="500" text-anchor="start" >Acceleration</text>
+<rect x="24" y="320" width="185" height="34" rx="6" fill="#191919" stroke="#383838" stroke-width="1"/>
+<text x="36" y="342.0" fill="#F0EEEB" font-size="14" font-weight="400" text-anchor="start" >MP4</text>
+<g transform="translate(182 329.0) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+<rect x="225" y="320" width="219" height="34" rx="6" fill="#191919" stroke="#383838" stroke-width="1"/>
+<text x="237" y="342.0" fill="#F0EEEB" font-size="14" font-weight="400" text-anchor="start" >H.264 (auto)</text>
+<g transform="translate(417 329.0) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+<rect x="460" y="320" width="181" height="34" rx="6" fill="#191919" stroke="#383838" stroke-width="1"/>
+<text x="472" y="342.0" fill="#F0EEEB" font-size="14" font-weight="400" text-anchor="start" >AAC</text>
+<g transform="translate(614 329.0) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+<rect x="657" y="320" width="319" height="34" rx="6" fill="#191919" stroke="#383838" stroke-width="1"/>
+<text x="669" y="342.0" fill="#F0EEEB" font-size="14" font-weight="400" text-anchor="start" >Auto · GPU preferred</text>
+<g transform="translate(949 329.0) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+</g>
+<g id="queue">
+<text x="24" y="385" fill="#F0EEEB" font-size="18" font-weight="600" text-anchor="start" >Queue</text>
+<text x="90" y="384" fill="#93908C" font-size="13" font-weight="400" text-anchor="start" >5 items</text>
+<text x="976" y="384" fill="#B2AEA9" font-size="12" font-weight="400" text-anchor="end" >2 active</text>
+<path d="M24 399.5H976" stroke="#303030" stroke-width="1" fill="none"/>
+<g transform="translate(28 410) scale(0.875)" fill="none" stroke="#FF914D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></g>
+<text x="64" y="420" fill="#F0EEEB" font-size="15" font-weight="550" text-anchor="start" >Alpine documentary : 4K landscape footage</text>
+<text x="64" y="439" fill="#B2AEA9" font-size="12" font-weight="400" text-anchor="start" >Downloading · 12.4 MiB/s · 00:18 remaining</text>
+<rect x="64" y="450" width="710" height="4" rx="2" fill="#303030"/>
+<rect x="64" y="450" width="482.8" height="4" rx="2" fill="#FF914D"/>
+<text x="824" y="455" fill="#FF914D" font-size="12" font-weight="550" text-anchor="end" >68%</text>
+<rect x="844" y="416" width="96" height="30" rx="6" fill="#191919" stroke="#3A3A3A" stroke-width="1"/>
+<g transform="translate(856 423.0) scale(0.6666666666666666)" fill="none" stroke="#F0EEEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></g>
+<text x="878" y="436.0" fill="#F0EEEB" font-size="13" font-weight="550" text-anchor="start" >Cancel</text>
+<g transform="translate(955 423) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></g>
+<path d="M24 463.5H976" stroke="#303030" stroke-width="1" fill="none"/>
+<g transform="translate(28 474) scale(0.875)" fill="none" stroke="#FF914D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></g>
+<text x="64" y="484" fill="#F0EEEB" font-size="15" font-weight="550" text-anchor="start" >Night drive : live studio session</text>
+<text x="64" y="503" fill="#B2AEA9" font-size="12" font-weight="400" text-anchor="start" >Converting · H.264 / VA-API · 2.4× realtime</text>
+<rect x="64" y="514" width="710" height="4" rx="2" fill="#303030"/>
+<rect x="64" y="514" width="298.2" height="4" rx="2" fill="#FF914D"/>
+<text x="824" y="519" fill="#FF914D" font-size="12" font-weight="550" text-anchor="end" >42%</text>
+<rect x="844" y="480" width="96" height="30" rx="6" fill="#191919" stroke="#3A3A3A" stroke-width="1"/>
+<g transform="translate(856 487.0) scale(0.6666666666666666)" fill="none" stroke="#F0EEEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></g>
+<text x="878" y="500.0" fill="#F0EEEB" font-size="13" font-weight="550" text-anchor="start" >Cancel</text>
+<g transform="translate(955 487) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></g>
+<path d="M24 527.5H976" stroke="#303030" stroke-width="1" fill="none"/>
+<g transform="translate(28 541) scale(0.875)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<text x="64" y="548" fill="#F0EEEB" font-size="15" font-weight="550" text-anchor="start" >Ambient textures : extended mix</text>
+<text x="64" y="567" fill="#B2AEA9" font-size="12" font-weight="400" text-anchor="start" >Queued · MP3 / 320 kbps</text>
+<rect x="844" y="539" width="96" height="30" rx="6" fill="#191919" stroke="#3A3A3A" stroke-width="1"/>
+<g transform="translate(856 546.0) scale(0.6666666666666666)" fill="none" stroke="#F0EEEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></g>
+<text x="878" y="559.0" fill="#F0EEEB" font-size="13" font-weight="550" text-anchor="start" >Cancel</text>
+<g transform="translate(955 547) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></g>
+<path d="M24 579.5H976" stroke="#303030" stroke-width="1" fill="none"/>
+<g transform="translate(28 593) scale(0.875)" fill="none" stroke="#B2AEA9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></g>
+<text x="64" y="600" fill="#F0EEEB" font-size="15" font-weight="550" text-anchor="start" >Analog signals : recording 03</text>
+<text x="64" y="619" fill="#B2AEA9" font-size="12" font-weight="400" text-anchor="start" >Completed · FLAC · 46.8 MiB</text>
+<rect x="844" y="591" width="96" height="30" rx="6" fill="#191919" stroke="#3A3A3A" stroke-width="1"/>
+<g transform="translate(856 598.0) scale(0.6666666666666666)" fill="none" stroke="#F0EEEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></g>
+<text x="878" y="611.0" fill="#F0EEEB" font-size="13" font-weight="550" text-anchor="start" >Show</text>
+<g transform="translate(955 599) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></g>
+<path d="M24 631.5H976" stroke="#303030" stroke-width="1" fill="none"/>
+<g transform="translate(28 645) scale(0.875)" fill="none" stroke="#F08080" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></g>
+<text x="64" y="652" fill="#F0EEEB" font-size="15" font-weight="550" text-anchor="start" >example.org / media / missing-file.mp4</text>
+<text x="64" y="671" fill="#F08080" font-size="12" font-weight="400" text-anchor="start" >Failed · HTTP 404 : source file not found</text>
+<rect x="844" y="643" width="96" height="30" rx="6" fill="#191919" stroke="#3A3A3A" stroke-width="1"/>
+<g transform="translate(856 650.0) scale(0.6666666666666666)" fill="none" stroke="#F0EEEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-2 8m2-14v6h-6"/></g>
+<text x="878" y="663.0" fill="#F0EEEB" font-size="13" font-weight="550" text-anchor="start" >Retry</text>
+<g transform="translate(955 651) scale(0.6666666666666666)" fill="none" stroke="#93908C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></g>
+<path d="M24 683.5H976" stroke="#303030" stroke-width="1" fill="none"/>
+</g>
+<g id="footer">
+<rect x="0" y="700" width="1000" height="60" rx="0" fill="#151515"/>
+<path d="M0 700.5H1000" stroke="#303030" stroke-width="1" fill="none"/>
+<text x="24" y="735" fill="#F0EEEB" font-size="13" font-weight="550" text-anchor="start" >2 running</text>
+<text x="90" y="735" fill="#77736E" font-size="13" font-weight="400" text-anchor="start" >·</text>
+<text x="102" y="735" fill="#B2AEA9" font-size="13" font-weight="400" text-anchor="start" >1 queued  ·  1 completed  ·  1 failed</text>
+<rect x="825" y="712" width="151" height="36" rx="6" fill="#6B422C"/>
+<g transform="translate(840 721) scale(0.75)" fill="none" stroke="#F4BC96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-8-8"/></g>
+<text x="903" y="735" fill="#F4BC96" font-size="14" font-weight="600" text-anchor="middle" >Running…</text>
+</g>
+</g><rect x="0.5" y="0.5" width="999" height="759" rx="11.5" fill="none" stroke="#353535"/></svg>

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=fastdlp
+GenericName=Media Downloader
+Comment=Download videos and audio, then convert them to your preferred format
+Exec=fastdlp
+Icon=io.github.fastdlp
+Terminal=false
+Categories=AudioVideo;
+Keywords=download;video;audio;convert;yt-dlp;ffmpeg;
+StartupNotify=true
+StartupWMClass=fastdlp
