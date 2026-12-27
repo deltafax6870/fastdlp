@@ -1722,6 +1722,9 @@ static void clear_finished(GtkButton *button, gpointer data)
 /* ------------------------------------------------------------------ */
 static const char *APP_CSS =
     "window.fastdlp-window { background: #101010; color: #F0EEEB; font-family: sans-serif; font-size: 14px; }"
+    "headerbar.fastdlp-header { background: #151515; color: #F0EEEB; min-height: 48px; border-bottom: 1px solid #303030; box-shadow: none; }"
+    "headerbar.fastdlp-header label.fastdlp-title { font-size: 17px; font-weight: 650; color: #F0EEEB; }"
+    "headerbar.fastdlp-header image.fastdlp-header-icon { color: #FF914D; -gtk-icon-size: 20px; }"
     ".fastdlp-page { margin: 0 24px; }"
     ".fastdlp-page.narrow { margin: 0 16px; }"
     "label.fastdlp-heading { font-size: 18px; font-weight: 600; color: #F0EEEB; margin-top: 14px; margin-bottom: 8px; }"
@@ -2925,6 +2928,24 @@ static void build_window(GtkApplication *app)
     if (g_object_class_find_property(G_OBJECT_GET_CLASS(settings), "gtk-media-engine"))
         g_object_set(settings, "gtk-media-engine", "", NULL);
 
+    /* Let the X11 window manager supply the frame and resize borders. */
+    if (!g_str_equal(G_OBJECT_TYPE_NAME(gtk_widget_get_display(g_window)), "GdkX11Display")) {
+        GtkWidget *header = gtk_header_bar_new();
+        gtk_widget_add_css_class(header, "fastdlp-header");
+        gtk_header_bar_set_show_title_buttons(GTK_HEADER_BAR(header), TRUE);
+        gtk_header_bar_set_decoration_layout(GTK_HEADER_BAR(header), ":minimize,maximize,close");
+        gtk_header_bar_set_title_widget(GTK_HEADER_BAR(header), gtk_label_new(NULL));
+        GtkWidget *title_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+        GtkWidget *title_icon = gtk_image_new_from_icon_name("io.github.fastdlp");
+        gtk_widget_add_css_class(title_icon, "fastdlp-header-icon");
+        gtk_image_set_pixel_size(GTK_IMAGE(title_icon), 20);
+        GtkWidget *title = label_new("fastdlp", "fastdlp-title");
+        gtk_box_append(GTK_BOX(title_box), title_icon);
+        gtk_box_append(GTK_BOX(title_box), title);
+        gtk_header_bar_pack_start(GTK_HEADER_BAR(header), title_box);
+        gtk_window_set_titlebar(GTK_WINDOW(g_window), header);
+    }
+
     GtkWidget *root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_window_set_child(GTK_WINDOW(g_window), root);
 
@@ -3611,8 +3632,6 @@ int main(int argc, char **argv)
     if (e2) g_demo_extra2 = g_strdup(e2);
 
     g_gui = TRUE;
-    /* Prefer the compositor frame when available, respecting user overrides. */
-    g_setenv("GTK_CSD", "0", FALSE);
     g_app = gtk_application_new("io.github.fastdlp", G_APPLICATION_DEFAULT_FLAGS);
     g_signal_connect(g_app, "activate", G_CALLBACK(on_activate), NULL);
     const char *qa = opt_value(argc, argv, "--quit-after-ms");
