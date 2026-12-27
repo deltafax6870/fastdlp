@@ -2928,6 +2928,9 @@ static void build_window(GtkApplication *app)
     if (g_object_class_find_property(G_OBJECT_GET_CLASS(settings), "gtk-media-engine"))
         g_object_set(settings, "gtk-media-engine", "", NULL);
 
+    GtkWidget *root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+    gtk_window_set_child(GTK_WINDOW(g_window), root);
+
     /* Let the X11 window manager supply the frame and resize borders. */
     if (!g_str_equal(G_OBJECT_TYPE_NAME(gtk_widget_get_display(g_window)), "GdkX11Display")) {
         GtkWidget *header = gtk_header_bar_new();
@@ -2943,11 +2946,15 @@ static void build_window(GtkApplication *app)
         gtk_box_append(GTK_BOX(title_box), title_icon);
         gtk_box_append(GTK_BOX(title_box), title);
         gtk_header_bar_pack_start(GTK_HEADER_BAR(header), title_box);
-        gtk_window_set_titlebar(GTK_WINDOW(g_window), header);
+        /* Keep the draggable header inside the visible surface on Hyprland.
+           Its floating frame can clip GTK's invisible resize margins. */
+        if (g_getenv("HYPRLAND_INSTANCE_SIGNATURE")) {
+            gtk_window_set_decorated(GTK_WINDOW(g_window), FALSE);
+            gtk_box_append(GTK_BOX(root), header);
+        } else {
+            gtk_window_set_titlebar(GTK_WINDOW(g_window), header);
+        }
     }
-
-    GtkWidget *root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-    gtk_window_set_child(GTK_WINDOW(g_window), root);
 
     g_page_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_widget_add_css_class(g_page_box, "fastdlp-page");

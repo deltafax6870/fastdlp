@@ -143,8 +143,13 @@ static void test_gui_settings_and_clear(void)
     g_assert_true(g_application_register(G_APPLICATION(app), NULL, NULL));
     build_window(app);
     GtkWidget *header = gtk_window_get_titlebar(GTK_WINDOW(g_window));
-    if (g_str_equal(G_OBJECT_TYPE_NAME(gtk_widget_get_display(g_window)), "GdkWaylandDisplay"))
+    if (g_str_equal(G_OBJECT_TYPE_NAME(gtk_widget_get_display(g_window)), "GdkWaylandDisplay")) {
+        if (g_getenv("HYPRLAND_INSTANCE_SIGNATURE")) {
+            g_assert_false(gtk_window_get_decorated(GTK_WINDOW(g_window)));
+            header = gtk_widget_get_first_child(gtk_window_get_child(GTK_WINDOW(g_window)));
+        }
         g_assert_true(GTK_IS_HEADER_BAR(header));
+    }
     else if (g_str_equal(G_OBJECT_TYPE_NAME(gtk_widget_get_display(g_window)), "GdkX11Display"))
         g_assert_null(header);
     g_assert_true(gtk_icon_theme_has_icon(
