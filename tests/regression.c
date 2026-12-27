@@ -155,6 +155,11 @@ static void test_gui_settings_and_clear(void)
     g_assert_cmpint(job->snap.preset, ==, PRESET_ORIGINAL);
     g_assert_cmpint(job->state, ==, JOB_QUEUED);
     g_assert_null(validate_settings(&job->snap));
+    gtk_drop_down_set_selected(GTK_DROP_DOWN(g_format_dropdown), PRESET_MP3);
+    g_assert_cmpint(job->snap.preset, ==, PRESET_ORIGINAL);
+    g_signal_emit_by_name(g_apply_btn, "clicked");
+    g_assert_cmpint(job->snap.preset, ==, PRESET_MP3);
+    g_assert_true(job->snap.audio_only);
     cancel_job(job);
     g_assert_true(gtk_widget_get_sensitive(g_clear_btn));
     clear_finished(NULL, NULL);

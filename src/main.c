@@ -157,6 +157,7 @@ static GtkWidget *g_queue_count_label = NULL;
 static GtkWidget *g_footer_summary = NULL;
 static GtkWidget *g_start_btn = NULL;
 static GtkWidget *g_add_btn = NULL;
+static GtkWidget *g_apply_btn = NULL;
 static GtkWidget *g_clear_btn = NULL;
 static GtkWidget *g_page_box = NULL;
 static GtkWidget *g_footer_box = NULL;
@@ -1191,6 +1192,19 @@ static void start_download(Job *job)
     g_ptr_array_add(argv, g_strdup("--no-playlist"));
     g_ptr_array_add(argv, g_strdup("--ffmpeg-location"));
     g_ptr_array_add(argv, g_strdup(ffdir));
+    /* YouTube HLS can lack timestamps that Matroska requires for stream copy. */
+    if (streq0(s->muxer, "mp4") && !s->audio_only) {
+        GUri *uri = g_uri_parse(job->url, G_URI_FLAGS_PARSE_RELAXED, NULL);
+        const char *host = uri ? g_uri_get_host(uri) : NULL;
+        char *domain = host ? g_ascii_strdown(host, -1) : NULL;
+        if (domain && (streq0(domain, "youtube.com") ||
+                       g_str_has_suffix(domain, ".youtube.com") || streq0(domain, "youtu.be"))) {
+            g_ptr_array_add(argv, g_strdup("--merge-output-format"));
+            g_ptr_array_add(argv, g_strdup("mp4"));
+        }
+        g_free(domain);
+        if (uri) g_uri_unref(uri);
+    }
     /* NOTE: --print after_move:filepath was removed: with --print present,
        yt-dlp emits no live progress lines until exit (verified empirically).
        The downloaded path is recovered from the Destination: line and,
@@ -2011,6 +2025,7 @@ static void update_chrome(void)
         else if (j->state == JOB_COMPLETED) completed++;
         else if (j->state == JOB_FAILED) failed++;
     }
+    if (g_apply_btn) gtk_widget_set_visible(g_apply_btn, queued > 0);
     if (g_clear_btn) gtk_widget_set_sensitive(g_clear_btn, completed + failed + cancelled > 0);
     if (g_queue_count_label) {
         char *t = total ? g_strdup_printf("%d %s", total, total == 1 ? "item" : "items") : g_strdup("");
@@ -2669,6 +2684,24 @@ static void on_buffer_changed(GtkTextBuffer *buf, gpointer data)
     recount_validation();
 }
 
+static void apply_to_waiting(GtkButton *btn, gpointer data)
+{
+    (void)btn; (void)data;
+    char *error = validate_settings(&g_cur);
+    if (error) {
+        gtk_label_set_text(GTK_LABEL(g_validation_label), error);
+        g_free(error);
+        return;
+    }
+    for (GList *l = g_jobs; l; l = l->next) {
+        Job *job = l->data;
+        if (job->state != JOB_QUEUED) continue;
+        settings_clear(&job->snap);
+        settings_copy(&job->snap, &g_cur);
+        update_job_ui(job);
+    }
+}
+
 static void on_start_clicked(GtkButton *btn, gpointer data)
 {
     (void)btn; (void)data;
@@ -2855,7 +2888,7 @@ static GtkWidget *field_box(const char *label_text, GtkWidget *control)
     return v;
 }
 
-static int g_demo_width = 1000, g_demo_height = 760;
+static int g_demo_width = 1000, g_demo_height = 660;
 
 static void build_window(GtkApplication *app)
 {
@@ -2873,6 +2906,15 @@ static void build_window(GtkApplication *app)
     gtk_window_set_title(GTK_WINDOW(g_window), "fastdlp");
     gtk_window_set_icon_name(GTK_WINDOW(g_window), "io.github.fastdlp");
     gtk_window_set_default_size(GTK_WINDOW(g_window), g_demo_width, g_demo_height);
+    GListModel *monitors = gdk_display_get_monitors(gtk_widget_get_display(g_window));
+    if (g_list_model_get_n_items(monitors) == 1) {
+        GdkMonitor *monitor = g_list_model_get_item(monitors, 0);
+        GdkRectangle bounds;
+        gdk_monitor_get_geometry(monitor, &bounds);
+        g_object_unref(monitor);
+        if (bounds.height < g_demo_height + 48 || bounds.width < g_demo_width)
+            gtk_window_maximize(GTK_WINDOW(g_window));
+    }
     if (g_getenv("FASTDLP_DEBUG_LINES")) printf("[fastdlp-debug] default size %dx%d\n", g_demo_width, g_demo_height);
     gtk_widget_set_size_request(g_window, 620, -1);
 
@@ -2886,27 +2928,35 @@ static void build_window(GtkApplication *app)
     if (g_object_class_find_property(G_OBJECT_GET_CLASS(settings), "gtk-media-engine"))
         g_object_set(settings, "gtk-media-engine", "", NULL);
 
-    GtkWidget *header = gtk_header_bar_new();
-    gtk_widget_add_css_class(header, "fastdlp-header");
-    gtk_header_bar_set_show_title_buttons(GTK_HEADER_BAR(header), TRUE);
-    gtk_header_bar_set_decoration_layout(GTK_HEADER_BAR(header), ":minimize,maximize,close");
-    gtk_header_bar_set_title_widget(GTK_HEADER_BAR(header), gtk_label_new(NULL));
-    GtkWidget *title_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
-    GtkWidget *title_icon = gtk_image_new_from_icon_name("io.github.fastdlp");
-    gtk_widget_add_css_class(title_icon, "fastdlp-header-icon");
-    gtk_image_set_pixel_size(GTK_IMAGE(title_icon), 20);
-    GtkWidget *title = label_new("fastdlp", "fastdlp-title");
-    gtk_box_append(GTK_BOX(title_box), title_icon);
-    gtk_box_append(GTK_BOX(title_box), title);
-    gtk_header_bar_pack_start(GTK_HEADER_BAR(header), title_box);
-    gtk_window_set_titlebar(GTK_WINDOW(g_window), header);
+    /* Let the X11 window manager supply the frame and resize borders. */
+    if (!g_str_equal(G_OBJECT_TYPE_NAME(gtk_widget_get_display(g_window)), "GdkX11Display")) {
+        GtkWidget *header = gtk_header_bar_new();
+        gtk_widget_add_css_class(header, "fastdlp-header");
+        gtk_header_bar_set_show_title_buttons(GTK_HEADER_BAR(header), TRUE);
+        gtk_header_bar_set_decoration_layout(GTK_HEADER_BAR(header), ":minimize,maximize,close");
+        gtk_header_bar_set_title_widget(GTK_HEADER_BAR(header), gtk_label_new(NULL));
+        GtkWidget *title_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+        GtkWidget *title_icon = gtk_image_new_from_icon_name("io.github.fastdlp");
+        gtk_widget_add_css_class(title_icon, "fastdlp-header-icon");
+        gtk_image_set_pixel_size(GTK_IMAGE(title_icon), 20);
+        GtkWidget *title = label_new("fastdlp", "fastdlp-title");
+        gtk_box_append(GTK_BOX(title_box), title_icon);
+        gtk_box_append(GTK_BOX(title_box), title);
+        gtk_header_bar_pack_start(GTK_HEADER_BAR(header), title_box);
+        gtk_window_set_titlebar(GTK_WINDOW(g_window), header);
+    }
 
     GtkWidget *root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_window_set_child(GTK_WINDOW(g_window), root);
 
     g_page_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_widget_add_css_class(g_page_box, "fastdlp-page");
-    gtk_box_append(GTK_BOX(root), g_page_box);
+    GtkWidget *page_scroll = gtk_scrolled_window_new();
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(page_scroll),
+                                   GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    gtk_widget_set_vexpand(page_scroll, TRUE);
+    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(page_scroll), g_page_box);
+    gtk_box_append(GTK_BOX(root), page_scroll);
     /* page box expands; queue scrolled inside it takes remaining space */
     gtk_widget_set_vexpand(g_page_box, TRUE);
 
@@ -3108,6 +3158,11 @@ static void build_window(GtkApplication *app)
     gtk_box_append(GTK_BOX(qhead), qspacer);
     g_queue_active_label = label_new("", "fastdlp-faint");
     gtk_box_append(GTK_BOX(qhead), g_queue_active_label);
+    g_apply_btn = gtk_button_new_with_label("Apply to waiting");
+    gtk_widget_add_css_class(g_apply_btn, "fastdlp-btn");
+    gtk_widget_set_tooltip_text(g_apply_btn, "Use the current format, quality and save folder for all waiting items");
+    g_signal_connect(g_apply_btn, "clicked", G_CALLBACK(apply_to_waiting), NULL);
+    gtk_box_append(GTK_BOX(qhead), g_apply_btn);
     g_clear_btn = gtk_button_new_with_label("Clear finished");
     gtk_widget_add_css_class(g_clear_btn, "fastdlp-btn");
     gtk_widget_set_tooltip_text(g_clear_btn, "Remove completed, failed, and cancelled jobs; keep saved files");
@@ -3122,6 +3177,7 @@ static void build_window(GtkApplication *app)
     GtkWidget *qscroll = gtk_scrolled_window_new();
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(qscroll),
         GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+    gtk_scrolled_window_set_min_content_height(GTK_SCROLLED_WINDOW(qscroll), 88);
     gtk_widget_set_vexpand(qscroll, TRUE);
     gtk_widget_set_hexpand(qscroll, TRUE);
     g_queue_listbox = gtk_list_box_new();
