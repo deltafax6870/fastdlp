@@ -142,6 +142,7 @@ static void test_gui_settings_and_clear(void)
     GtkApplication *app = gtk_application_new("io.github.fastdlp.tests", G_APPLICATION_NON_UNIQUE);
     g_assert_true(g_application_register(G_APPLICATION(app), NULL, NULL));
     build_window(app);
+    g_assert_null(gtk_window_get_titlebar(GTK_WINDOW(g_window)));
     g_assert_true(gtk_icon_theme_has_icon(
         gtk_icon_theme_get_for_display(gdk_display_get_default()), "io.github.fastdlp"));
     g_assert_cmpstr(gtk_window_get_icon_name(GTK_WINDOW(g_window)), ==, "io.github.fastdlp");
